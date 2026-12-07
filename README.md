@@ -253,7 +253,3 @@ Stok dihitung `available = quota - reserved_qty - sold_qty`. Semua perubahan sto
 - Token QR acak 48 karakter heksadesimal, bukan nomor urut.
 - Dompdf berjalan tanpa akses remote, gambar QR disisipkan sebagai data URI.
 - Upload poster dibatasi tipe MIME dan ukuran, disimpan dengan nama acak di `public/uploads/posters`.
-
-## Lisensi
-
-MIT

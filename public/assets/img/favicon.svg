@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="TIKETIN">
+    <rect width="120" height="120" rx="26" fill="#123B72"/>
+    <path d="M30 40h60a6 6 0 0 1 6 6v10a8 8 0 0 0 0 16v10a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V72a8 8 0 0 0 0-16V46a6 6 0 0 1 6-6Z" fill="#F59E0B"/>
+    <path d="M60 44v36" stroke="#123B72" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+    <circle cx="44" cy="61" r="5" fill="#123B72"/>
+    <circle cx="76" cy="61" r="5" fill="#123B72"/>
+</svg>

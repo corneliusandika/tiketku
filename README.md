@@ -1,6 +1,6 @@
 # TIKETIN
-| Cornelius Andika | 5025241123 |
-| Rendy Tanuwijaya | 5025241xxx | 
+ Cornelius Andika  5025241123 
+ Rendy Tanuwijaya  5025241xxx 
 Aplikasi pemesanan dan pengelolaan tiket acara berbasis **CodeIgniter 4**, PHP 8.2+, dan MySQL/MariaDB.
 
 ![Beranda TIKETIN](docs/screenshots/beranda.png)

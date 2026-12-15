@@ -37,7 +37,7 @@ class BackupDatabase extends BaseCommand
 
         // Password dikirim lewat environment variable, bukan argumen, supaya tidak terlihat di daftar proses.
         $command = sprintf(
-            '%s --host=%s --port=%d --user=%s --single-transaction --routines --default-character-set=utf8mb4 %s',
+            '%s --host=%s --port=%d --user=%s --single-transaction --no-tablespaces --routines --default-character-set=utf8mb4 %s',
             escapeshellarg(tiketin_config()->mysqldumpPath),
             escapeshellarg((string) $db['hostname']),
             (int) ($db['port'] ?: 3306),

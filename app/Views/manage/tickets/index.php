@@ -29,7 +29,7 @@
                                 <div class="small fw-semibold"><?= esc($ticket['ticket_name']) ?></div>
                                 <div class="small text-muted-strong">Maks <?= (int) $ticket['max_per_order'] ?> per transaksi</div>
                             </td>
-                            <td class="small text-end fw-semibold"><?= rupiah($ticket['price']) ?></td>
+                            <td class="small text-end fw-semibold text-nowrap"><?= rupiah($ticket['price']) ?></td>
                             <td class="small text-center"><?= (int) $ticket['quota'] ?></td>
                             <td class="small text-center"><?= (int) $ticket['sold_qty'] ?></td>
                             <td class="small text-center">

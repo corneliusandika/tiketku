@@ -202,7 +202,7 @@ mysql -u root -e "CREATE DATABASE tiketin_test CHARACTER SET utf8mb4 COLLATE utf
 vendor\bin\phpunit --no-coverage
 ```
 
-Cakupan: perhitungan total harga, reservasi stok dan pencegahan overselling, batas pembelian dan periode penjualan, pembatalan dan booking kedaluwarsa, signature/nominal/idempotency webhook, pembayaran terlambat, refund, check-in sukses dan penolakan (tiket terpakai, acara lain, belum lunas, di luar penugasan), login valid/invalid, CSRF, RBAC tiap role, alur pembelian lengkap lewat HTTP, serta ekspor PDF/Excel.
+Cakupan: perhitungan total harga, reservasi stok dan pencegahan overselling, batas pembelian dan periode penjualan, pembatalan dan booking kedaluwarsa, signature/nominal/idempotency webhook, pembayaran terlambat, refund, check-in sukses dan penolakan (tiket terpakai, acara lain, belum lunas, di luar penugasan), login valid/invalid, registrasi, lupa/reset password (token sekali pakai dan kedaluwarsa), CSRF, RBAC tiap role, tambah/edit/terbit/arsip/hapus acara, escape XSS, validasi upload poster, alur pembelian lengkap lewat HTTP, angka rekap laporan (penjualan, pendapatan, kategori tiket, peserta, kehadiran) beserta filter dan batasan organizer, serta ekspor PDF/Excel.
 
 ## Struktur
 
@@ -237,9 +237,9 @@ app/
 ├── Helpers/tiketin_helper.php
 └── Views/
 tests/
-├── unit/                   # aturan bisnis tanpa database
-├── database/               # service booking, pembayaran, check-in
-└── feature/                # HTTP: login, RBAC, alur pembelian
+├── unit/                   # aturan bisnis dan upload poster tanpa database
+├── database/               # service booking, pembayaran, check-in, laporan
+└── feature/                # HTTP: login, registrasi, reset password, RBAC, kelola acara, alur pembelian
 ```
 
 ## Skema database

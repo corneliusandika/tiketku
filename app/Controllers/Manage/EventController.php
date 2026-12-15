@@ -384,19 +384,12 @@ class EventController extends BaseController
     {
         $file = $this->request->getFile('poster');
 
-        if ($file === null || ! $file->isValid() || $file->getError() === UPLOAD_ERR_NO_FILE) {
+        if ($file === null || $file->getError() === UPLOAD_ERR_NO_FILE) {
             return null;
         }
 
-        $maxBytes = tiketin_config()->maxPosterSize * 1024;
-
-        if ($file->getSize() > $maxBytes) {
-            return false;
-        }
-
-        $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-
-        if (! array_key_exists($file->getMimeType(), $allowed)) {
+        // File yang gagal terunggah (misalnya melebihi upload_max_filesize) dianggap gagal, bukan diabaikan.
+        if (! $file->isValid() || ! poster_is_acceptable((int) $file->getSize(), (string) $file->getMimeType())) {
             return false;
         }
 

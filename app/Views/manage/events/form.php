@@ -114,7 +114,7 @@
                         <?php foreach (($tickets ?? []) as $ticket): ?>
                             <tr>
                                 <td class="small fw-semibold"><?= esc($ticket['ticket_name']) ?></td>
-                                <td class="small text-end"><?= rupiah($ticket['price']) ?></td>
+                                <td class="small text-end text-nowrap"><?= rupiah($ticket['price']) ?></td>
                                 <td class="small text-center"><?= (int) $ticket['quota'] ?></td>
                                 <td class="small text-center"><?= (int) $ticket['sold_qty'] ?></td>
                                 <td class="small text-center"><?= (int) $ticket['reserved_qty'] ?></td>

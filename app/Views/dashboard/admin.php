@@ -148,7 +148,7 @@
                     <td><a href="<?= base_url('admin/bookings/' . $row['booking_code']) ?>" class="mono small fw-semibold"><?= esc($row['booking_code']) ?></a></td>
                     <td class="small"><?= esc($row['event_name'] ?? '-') ?></td>
                     <td class="small"><?= esc($row['customer_name'] ?? '-') ?></td>
-                    <td class="small fw-semibold"><?= rupiah($row['total_amount']) ?></td>
+                    <td class="small fw-semibold text-nowrap"><?= rupiah($row['total_amount']) ?></td>
                     <td><?= status_badge($row['status']) ?></td>
                     <td class="small text-muted-strong"><?= tanggal_waktu_id($row['booking_date']) ?></td>
                 </tr>

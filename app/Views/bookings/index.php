@@ -48,7 +48,7 @@
                         <div class="text-muted-strong"><?= esc($row['venue']) ?></div>
                     </td>
                     <td class="small text-muted-strong"><?= tanggal_id($row['event_date'], false) ?></td>
-                    <td class="small fw-semibold"><?= rupiah($row['total_amount']) ?></td>
+                    <td class="small fw-semibold text-nowrap"><?= rupiah($row['total_amount']) ?></td>
                     <td><?= status_badge($row['status']) ?></td>
                     <td class="small text-muted-strong"><?= $row['status'] === 'pending' ? tanggal_waktu_id($row['expired_at']) : '-' ?></td>
                     <td class="text-end">

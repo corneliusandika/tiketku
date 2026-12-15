@@ -57,19 +57,19 @@
                                     </div>
                                 <?php endif; ?>
                             </td>
-                            <td class="small text-end"><?= rupiah($item['unit_price']) ?></td>
+                            <td class="small text-end text-nowrap"><?= rupiah($item['unit_price']) ?></td>
                             <td class="small text-center"><?= (int) $item['quantity'] ?></td>
-                            <td class="small text-end fw-semibold"><?= rupiah($item['subtotal']) ?></td>
+                            <td class="small text-end fw-semibold text-nowrap"><?= rupiah($item['subtotal']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>
                     <tfoot>
-                        <tr><td colspan="3" class="text-end small text-muted-strong">Subtotal</td><td class="text-end small"><?= rupiah($booking['subtotal']) ?></td></tr>
-                        <tr><td colspan="3" class="text-end small text-muted-strong">Biaya admin</td><td class="text-end small"><?= rupiah($booking['admin_fee']) ?></td></tr>
+                        <tr><td colspan="3" class="text-end small text-muted-strong">Subtotal</td><td class="text-end small text-nowrap"><?= rupiah($booking['subtotal']) ?></td></tr>
+                        <tr><td colspan="3" class="text-end small text-muted-strong">Biaya admin</td><td class="text-end small text-nowrap"><?= rupiah($booking['admin_fee']) ?></td></tr>
                         <?php if ((float) $booking['discount'] > 0): ?>
-                            <tr><td colspan="3" class="text-end small text-muted-strong">Diskon</td><td class="text-end small text-success">- <?= rupiah($booking['discount']) ?></td></tr>
+                            <tr><td colspan="3" class="text-end small text-muted-strong">Diskon</td><td class="text-end small text-success text-nowrap">- <?= rupiah($booking['discount']) ?></td></tr>
                         <?php endif; ?>
-                        <tr class="table-light"><td colspan="3" class="text-end fw-bold">Total</td><td class="text-end fw-bold text-primary"><?= rupiah($booking['total_amount']) ?></td></tr>
+                        <tr class="table-light"><td colspan="3" class="text-end fw-bold">Total</td><td class="text-end fw-bold text-primary text-nowrap"><?= rupiah($booking['total_amount']) ?></td></tr>
                     </tfoot>
                 </table>
             </div>

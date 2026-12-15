@@ -30,7 +30,7 @@
                     <td class="small"><?= esc($row['event_name'] ?? '-') ?></td>
                     <td class="small"><?= esc($row['customer_name'] ?? '-') ?></td>
                     <td class="small"><?= payment_method_label($row['payment_method']) ?></td>
-                    <td class="small text-end fw-semibold"><?= rupiah($row['amount']) ?></td>
+                    <td class="small text-end fw-semibold text-nowrap"><?= rupiah($row['amount']) ?></td>
                     <td><?= status_badge($row['payment_status']) ?></td>
                     <td class="small text-muted-strong"><?= $row['paid_at'] ? tanggal_waktu_id($row['paid_at']) : '-' ?></td>
                 </tr>

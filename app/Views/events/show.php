@@ -85,15 +85,15 @@
                             ?>
                             <div class="border rounded-3 p-3 mb-3">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
-                                    <div>
+                                    <div class="min-w-0">
                                         <div class="fw-semibold"><?= esc($ticket['ticket_name']) ?></div>
                                         <div class="small text-muted-strong">
-                                            <?= $stock > 0 ? 'Tersisa ' . $stock . ' tiket' : 'Stok habis' ?>
-                                            &middot; maks <?= (int) $ticket['max_per_order'] ?>/transaksi
+                                            <span class="text-nowrap"><?= $stock > 0 ? 'Tersisa ' . $stock . ' tiket' : 'Stok habis' ?></span>
+                                            &middot; <span class="text-nowrap">maks <?= (int) $ticket['max_per_order'] ?>/transaksi</span>
                                         </div>
                                     </div>
-                                    <div class="text-end">
-                                        <div class="fw-bold text-primary"><?= rupiah($ticket['price']) ?></div>
+                                    <div class="text-end flex-shrink-0">
+                                        <div class="fw-bold text-primary text-nowrap"><?= rupiah($ticket['price']) ?></div>
                                     </div>
                                 </div>
 

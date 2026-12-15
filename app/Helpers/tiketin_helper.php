@@ -282,6 +282,19 @@ if (! function_exists('available_stock')) {
     }
 }
 
+if (! function_exists('poster_is_acceptable')) {
+    /**
+     * Poster hanya boleh JPG/PNG/WEBP dan tidak melebihi batas ukuran.
+     * $mime diambil dari isi file (finfo), bukan dari ekstensi atau header browser.
+     */
+    function poster_is_acceptable(int $bytes, string $mime): bool
+    {
+        return $bytes > 0
+            && $bytes <= tiketin_config()->maxPosterSize * 1024
+            && in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true);
+    }
+}
+
 if (! function_exists('poster_url')) {
     function poster_url(?string $poster): string
     {

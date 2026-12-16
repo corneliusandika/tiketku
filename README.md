@@ -37,6 +37,10 @@ Aplikasi pemesanan dan pengelolaan tiket acara berbasis **CodeIgniter 4**, PHP 8
 
 <img src="docs/screenshots/beranda-mobile.png" alt="Beranda di ponsel" width="300">
 
+### Video Demp
+
+[LINK](https://drive.google.com/file/d/1lm69tPWU0ExAMtho7BAUzvTm5aJXCjvf/view?usp=sharing)
+
 ## Fitur
 
 - **Autentikasi & RBAC**: registrasi, login (dibatasi 5 percobaan/menit per IP), logout, lupa/reset password lewat email, 4 role (Super Admin, Event Organizer, Ticket Officer, Customer), status aktif/nonaktif akun, halaman profil dan riwayat aktivitas untuk semua role.

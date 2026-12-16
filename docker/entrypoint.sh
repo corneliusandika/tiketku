@@ -3,15 +3,26 @@
 set -e
 
 cd /var/www/html
-chown -R www-data:www-data writable public/uploads
+mkdir -p writable/backups writable/cache writable/logs writable/session writable/uploads public/uploads/posters
 
-# Sesuaikan port Apache dengan $PORT (Render memakai 10000, Docker Compose lokal memakai 80)
-APP_PORT="${PORT:-80}"
-sed -ri "s/^Listen .*/Listen ${APP_PORT}/" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${APP_PORT}>/" /etc/apache2/sites-available/000-default.conf
+if [ "$(id -u)" = "0" ]; then
+    chown -R www-data:www-data writable public/uploads
+fi
+
+# Sesuaikan port Apache dengan $PORT (default 7860 untuk Hugging Face Spaces)
+APP_PORT="${PORT:-7860}"
+if ! grep -q "^Listen ${APP_PORT}\$" /etc/apache2/ports.conf; then
+    if [ -w /etc/apache2/ports.conf ] && [ -w /etc/apache2/sites-available/000-default.conf ]; then
+        sed -r "s/^Listen .*/Listen ${APP_PORT}/" /etc/apache2/ports.conf > /tmp/ports.conf
+        cat /tmp/ports.conf > /etc/apache2/ports.conf
+        sed -r "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${APP_PORT}>/" /etc/apache2/sites-available/000-default.conf > /tmp/000-default.conf
+        cat /tmp/000-default.conf > /etc/apache2/sites-available/000-default.conf
+        rm -f /tmp/ports.conf /tmp/000-default.conf
+    fi
+fi
 
 if [ "$1" = "apache2-foreground" ]; then
-    # Setelah server reboot, database bisa menyala lebih lambat. Tunggu sampai maksimal 2 menit.
+    # Tunggu database siap (maksimal 2 menit).
     tries=0
     until php -r '
         mysqli_report(MYSQLI_REPORT_OFF);
@@ -43,11 +54,18 @@ if [ "$1" = "apache2-foreground" ]; then
         sleep 2
     done
 
-    su -s /bin/sh www-data -c "php spark migrate --all"
-    su -s /bin/sh www-data -c "php spark tiketin:seed-awal"
-
-    if [ -n "${ADMIN_EMAIL:-}" ] && [ -n "${ADMIN_PASSWORD:-}" ]; then
-        su -s /bin/sh www-data -c "php spark tiketin:admin --name=\"${ADMIN_NAME:-Super Admin}\" --email=\"${ADMIN_EMAIL}\""
+    if [ "$(id -u)" = "0" ]; then
+        su -s /bin/sh www-data -c "php spark migrate --all"
+        su -s /bin/sh www-data -c "php spark tiketin:seed-awal"
+        if [ -n "${ADMIN_EMAIL:-}" ] && [ -n "${ADMIN_PASSWORD:-}" ]; then
+            su -s /bin/sh www-data -c "php spark tiketin:admin --name=\"${ADMIN_NAME:-Super Admin}\" --email=\"${ADMIN_EMAIL}\""
+        fi
+    else
+        php spark migrate --all
+        php spark tiketin:seed-awal
+        if [ -n "${ADMIN_EMAIL:-}" ] && [ -n "${ADMIN_PASSWORD:-}" ]; then
+            php spark tiketin:admin --name="${ADMIN_NAME:-Super Admin}" --email="${ADMIN_EMAIL}"
+        fi
     fi
 fi
 

@@ -30,5 +30,12 @@ class SeedAwal extends BaseCommand
             $seeder->setSilent(true)->call($class);
             CLI::write("Tabel {$table} diisi.", 'green');
         }
+
+        if (filter_var(getenv('SEED_DEMO') ?: false, FILTER_VALIDATE_BOOLEAN)
+            && $db->table('users')->countAllResults() === 0
+        ) {
+            $seeder->setSilent(true)->call('DemoSeeder');
+            CLI::write('Data demo diisi.', 'green');
+        }
     }
 }

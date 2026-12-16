@@ -194,6 +194,15 @@ class Database extends Config
     {
         parent::__construct();
 
+        $this->default['port'] = (int) ($this->default['port'] ?: 3306);
+
+        if (filter_var(getenv('DB_SSL') ?: false, FILTER_VALIDATE_BOOLEAN)) {
+            $this->default['encrypt'] = [
+                'ssl_ca'     => getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt',
+                'ssl_verify' => true,
+            ];
+        }
+
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
         // we don't overwrite live data on accident.

@@ -1,0 +1,92 @@
+# Deploy TIKETIN dengan Docker.
+# Isi file .env (DOMAIN, DB_PASSWORD, DB_ROOT_PASSWORD, ENCRYPTION_KEY, WEBHOOK_SECRET),
+# lalu jalankan: docker compose up -d --build
+
+x-app-env: &app-env
+  CI_ENVIRONMENT: production
+  TZ: Asia/Jakarta
+  app_baseURL: https://${DOMAIN:?isi DOMAIN di .env}/
+  app_forceGlobalSecureRequests: "true"
+  database_default_hostname: db
+  database_default_database: tiketin
+  database_default_username: tiketin
+  database_default_password: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+  database_default_DBDriver: MySQLi
+  encryption_key: hex2bin:${ENCRYPTION_KEY:?isi ENCRYPTION_KEY di .env}
+  tiketin_webhookSecret: ${WEBHOOK_SECRET:?isi WEBHOOK_SECRET di .env}
+  tiketin_mysqldumpPath: mariadb-dump
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: tiketin
+      MARIADB_USER: tiketin
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?isi DB_ROOT_PASSWORD di .env}
+      TZ: Asia/Jakarta
+    # Hemat memori untuk VM 1 GB
+    command: --innodb-buffer-pool-size=64M --performance-schema=OFF --max-connections=50
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    image: tiketin-app
+    restart: unless-stopped
+    environment: *app-env
+    env_file:
+      - path: ./email.env
+        required: false
+    volumes:
+      - writable:/var/www/html/writable
+      - uploads:/var/www/html/public/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  scheduler:
+    image: tiketin-app
+    pull_policy: never
+    restart: unless-stopped
+    user: www-data
+    entrypoint: ["scheduler.sh"]
+    command: []
+    environment: *app-env
+    env_file:
+      - path: ./email.env
+        required: false
+    volumes:
+      - writable:/var/www/html/writable
+      - uploads:/var/www/html/public/uploads
+    depends_on:
+      - app
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  db-data:
+  writable:
+  uploads:
+  caddy-data:
+  caddy-config:

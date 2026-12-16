@@ -181,6 +181,40 @@ email.fromName = TIKETIN
 
 Status HTTPS, email, dan secret webhook bisa dicek di halaman **Pengaturan** (Super Admin).
 
+## Deploy dengan Docker
+
+`docker-compose.yml` menjalankan empat container:
+
+| Container | Isi |
+| --- | --- |
+| `app` | PHP 8.3 + Apache. Saat menyala otomatis menjalankan migrasi dan mengisi role serta kategori acara (tanpa akun demo) |
+| `db` | MariaDB 11.4, data disimpan di volume `db-data` |
+| `scheduler` | Menjalankan `bookings:expire` tiap menit dan `db:backup --keep 14` tiap jam 02.00 |
+| `caddy` | Web server depan, memasang dan memperpanjang sertifikat HTTPS otomatis |
+
+Di server (port 80 dan 443 terbuka, domain sudah mengarah ke server), buat file `.env` berisi:
+
+```ini
+DOMAIN=tiketin.example.com
+DB_PASSWORD=password-acak
+DB_ROOT_PASSWORD=password-acak-lain
+ENCRYPTION_KEY=64-karakter-hex
+WEBHOOK_SECRET=string-acak-panjang
+```
+
+Lalu:
+
+```bash
+docker compose up -d --build
+docker compose exec -u www-data app php spark tiketin:admin
+```
+
+Perintah kedua membuat akun Super Admin pertama. Perintah yang sama dipakai untuk mengganti password admin yang lupa.
+
+SMTP (opsional) diisi di file `email.env` dengan nama variabel bergaya `email_SMTPHost=smtp.example.com`, lalu `docker compose up -d`.
+
+Untuk update: `git pull` lalu `docker compose up -d --build`. Data database, poster, log, dan backup tersimpan di volume, jadi tidak hilang.
+
 ## Tugas terjadwal
 
 Booking kedaluwarsa juga diproses otomatis saat aplikasi diakses (paling sering sekali per menit). Untuk produksi, jalankan perintah berikut tiap menit lewat cron atau Windows Task Scheduler:
@@ -206,13 +240,13 @@ mysql -u root -e "CREATE DATABASE tiketin_test CHARACTER SET utf8mb4 COLLATE utf
 vendor\bin\phpunit --no-coverage
 ```
 
-Cakupan: perhitungan total harga, reservasi stok dan pencegahan overselling, batas pembelian dan periode penjualan, pembatalan dan booking kedaluwarsa, signature/nominal/idempotency webhook, pembayaran terlambat, refund, check-in sukses dan penolakan (tiket terpakai, acara lain, belum lunas, di luar penugasan), login valid/invalid, registrasi, lupa/reset password (token sekali pakai dan kedaluwarsa), CSRF, RBAC tiap role, tambah/edit/terbit/arsip/hapus acara, escape XSS, validasi upload poster, alur pembelian lengkap lewat HTTP, angka rekap laporan (penjualan, pendapatan, kategori tiket, peserta, kehadiran) beserta filter dan batasan organizer, serta ekspor PDF/Excel.
+Cakupan: perhitungan total harga, reservasi stok dan pencegahan overselling, batas pembelian dan periode penjualan, pembatalan dan booking kedaluwarsa, signature/nominal/idempotency webhook, pembayaran terlambat, refund, check-in sukses dan penolakan (tiket terpakai, acara lain, belum lunas, di luar penugasan), login valid/invalid, registrasi, lupa/reset password (token sekali pakai dan kedaluwarsa), CSRF, RBAC tiap role, tambah/edit/terbit/arsip/hapus acara, escape XSS, validasi upload poster, alur pembelian lengkap lewat HTTP, angka rekap laporan (penjualan, pendapatan, kategori tiket, peserta, kehadiran) beserta filter dan batasan organizer, serta ekspor PDF/Excel, dan perintah pemasangan server (isi data awal, buat admin).
 
 ## Struktur
 
 ```
 app/
-├── Commands/               # bookings:expire, db:backup
+├── Commands/               # bookings:expire, db:backup, tiketin:admin, tiketin:seed-awal
 ├── Config/
 │   ├── Routes.php          # routing + filter role
 │   ├── Filters.php         # csrf global, alias auth/guest/role/throttle

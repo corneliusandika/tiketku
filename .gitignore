@@ -130,3 +130,6 @@ _modules/*
 # Upload poster dari pengguna (poster demo ada di public/assets/img/photos)
 /public/uploads/posters/*
 !/public/uploads/posters/index.html
+
+# Email SMTP untuk Docker
+email.env

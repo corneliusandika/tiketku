@@ -295,6 +295,20 @@ if (! function_exists('poster_is_acceptable')) {
     }
 }
 
+if (! function_exists('asset_url')) {
+    /**
+     * URL aset milik aplikasi (CSS/JS) dengan penanda versi dari waktu file terakhir diubah,
+     * supaya browser langsung mengambil file baru setelah ada perubahan.
+     */
+    function asset_url(string $path): string
+    {
+        $path = ltrim($path, '/');
+        $file = FCPATH . $path;
+
+        return base_url($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+    }
+}
+
 if (! function_exists('poster_url')) {
     function poster_url(?string $poster): string
     {

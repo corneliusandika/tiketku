@@ -222,4 +222,14 @@ final class EventManagementTest extends TiketinTestCase
         $this->assertStringContainsString('1 acara ditemukan', $body);
         $this->assertStringNotContainsString('tk-pager', $body);
     }
+
+    public function testOwnAssetsCarryAVersionSoBrowsersRefetchChanges(): void
+    {
+        $version = filemtime(FCPATH . 'assets/css/app.css');
+
+        $this->assertStringContainsString('assets/css/app.css?v=' . $version, $this->get('events')->getBody());
+        $this->assertStringContainsString('assets/css/app.css?v=' . $version, $this->get('login')->getBody());
+        $this->assertStringContainsString('assets/js/home.js?v=', $this->get('/')->getBody());
+        $this->assertSame(base_url('tidak-ada.css'), asset_url('tidak-ada.css'));
+    }
 }

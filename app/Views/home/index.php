@@ -67,5 +67,5 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
-<script src="<?= base_url('assets/js/home.js') ?>" defer></script>
+<script src="<?= asset_url('assets/js/home.js') ?>" defer></script>
 <?= $this->endSection() ?>

@@ -5,7 +5,7 @@
     <div>
         <div class="eyebrow">Jelajah</div>
         <h1 class="mb-1">Daftar Acara</h1>
-        <p class="text-muted-strong mb-0"><?= count($events) ?> acara ditemukan<?= $search !== '' ? ' untuk "' . esc($search) . '"' : '' ?>.</p>
+        <p class="text-muted-strong mb-0"><?= $pager->getTotal() ?> acara ditemukan<?= $search !== '' ? ' untuk "' . esc($search) . '"' : '' ?>.</p>
     </div>
 </div>
 
@@ -53,8 +53,6 @@
         <?php endforeach; ?>
     </div>
 
-    <div class="mt-4">
-        <?= $pager->links() ?>
-    </div>
+    <?= $pager->links('default', 'tiketin') ?>
 <?php endif; ?>
 <?= $this->endSection() ?>

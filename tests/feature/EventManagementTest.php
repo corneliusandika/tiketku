@@ -188,4 +188,38 @@ final class EventManagementTest extends TiketinTestCase
         $this->assertStringNotContainsString('<img src=x onerror', $body);
         $this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt; Festival', $body);
     }
+
+    public function testPublicListShowsTotalAndClearPager(): void
+    {
+        for ($i = 1; $i <= 11; $i++) {
+            $event = $this->makeEvent((int) $this->organizer['id'], ['event_name' => 'Acara Halaman ' . $i]);
+            $this->makeTicket((int) $event['id']);
+        }
+
+        // Jumlah di atas daftar harus total hasil, bukan isi satu halaman.
+        $first = $this->get('events')->getBody();
+        $this->assertStringContainsString('11 acara ditemukan', $first);
+        $this->assertStringContainsString('class="tk-pager"', $first);
+        $this->assertStringContainsString('<strong>1&ndash;9</strong>', $first);
+        $this->assertStringContainsString('rel="next"', $first);
+        $this->assertStringContainsString('events?page=2', $first);
+
+        // Di aplikasi tiap request punya pager sendiri; di tes service bersama perlu direset.
+        \Config\Services::resetSingle('pager');
+        $second = $this->get('events?page=2')->getBody();
+        $this->assertStringContainsString('11 acara ditemukan', $second);
+        $this->assertStringContainsString('<strong>10&ndash;11</strong>', $second);
+        $this->assertStringContainsString('rel="prev"', $second);
+        $this->assertStringNotContainsString('rel="next"', $second);
+    }
+
+    public function testPagerIsHiddenWhenEverythingFitsOnePage(): void
+    {
+        $event = $this->makeEvent((int) $this->organizer['id']);
+        $this->makeTicket((int) $event['id']);
+
+        $body = $this->get('events')->getBody();
+        $this->assertStringContainsString('1 acara ditemukan', $body);
+        $this->assertStringNotContainsString('tk-pager', $body);
+    }
 }
